@@ -112,7 +112,6 @@ const NormalEvent = object().shape({
   isHighlighted: boolean().default(false),
   trailer: object().shape({ id: number(), text: string() }).default(undefined),
   description: string().default(undefined),
-  endTime: string().default(undefined),
 });
 
 export type NormalEventFormValues = InferType<typeof NormalEvent>;

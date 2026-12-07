@@ -63,6 +63,7 @@ export const DayViewNormalEvent = ({ event, date }: Props) => {
           <div className="flex flex-row items-center justify-start">
             <NormalEventTime
               start={parseISO(event.start)}
+              end={event.normal_event_end ? parseISO(event.normal_event_end) : null}
               isHighlighted={event.is_highlighted}
               dayView
             />
