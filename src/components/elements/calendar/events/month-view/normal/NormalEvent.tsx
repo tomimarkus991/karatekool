@@ -16,6 +16,7 @@ interface Props {
 interface NormalEventDisplayProps {
   event: {
     start: string | null;
+    normal_event_end?: string | null;
     is_highlighted: boolean;
     name?: string | null;
   };
@@ -31,12 +32,14 @@ export const NormalEventDisplay = ({
   description,
 }: NormalEventDisplayProps) => (
   <div>
-    <div className="flex flex-row items-center justify-start">
+    {/* Where the day is too narrow, the Groups and trailer wrap under the time */}
+    <div className="flex flex-row flex-wrap items-center justify-start">
       <NormalEventTime
         start={event.start ? parseISO(event.start) : null}
+        end={event.normal_event_end ? parseISO(event.normal_event_end) : null}
         isHighlighted={event.is_highlighted}
       />
-      <div className={cn("flex justify-center items-center")}>
+      <div className={cn("flex flex-wrap justify-start items-center")}>
         <MapGroupLetter groups={groups} name={event.name} />
         {eventTrailer?.text && (
           <p className="text-red-500 ml-1 lg:text-xs xl:text-sm sm:ml-[0.1rem] text-[0.5rem] sm:text-[0.55rem] whitespace-nowrap font-number font-semibold text-center">

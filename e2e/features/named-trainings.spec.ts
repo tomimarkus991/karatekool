@@ -46,7 +46,7 @@ test.describe("Named Trainings", () => {
     await Then("a visitor showing all Trainings sees its name where Groups go", async () => {
       await page.context().clearCookies();
       await calendar.open({ group: "all" });
-      await expect(calendar.day("2026-03-10")).toContainText(/18:00\s*Falco Cup/);
+      await expect(calendar.day("2026-03-10")).toContainText(/18:00–19:30\s*Falco Cup/);
     });
   });
 
@@ -78,7 +78,7 @@ test.describe("Named Trainings", () => {
     await Then("a visitor sees Falco Cup at 17:30", async () => {
       await page.context().clearCookies();
       await calendar.open({ group: "all" });
-      await expect(calendar.day("2026-03-10")).toContainText(/17:30\s*Falco Cup/);
+      await expect(calendar.day("2026-03-10")).toContainText(/17:30–19:00\s*Falco Cup/);
       await expect(calendar.day("2026-03-10")).not.toContainText("18:00");
     });
   });
@@ -100,7 +100,7 @@ test.describe("Named Trainings", () => {
 
     await Then("only Falco Cup is shown on that day", async () => {
       const day = calendar.day("2026-03-10");
-      await expect(day).toContainText(/18:00\s*Falco Cup/);
+      await expect(day).toContainText(/18:00–19:30\s*Falco Cup/);
       await expect(day).not.toContainText("17:00");
       await expect(day).not.toContainText("Talvelaager");
     });
@@ -120,7 +120,7 @@ test.describe("Named Trainings", () => {
 
     await Then("only the Group A Training is shown on that day", async () => {
       const day = calendar.day("2026-03-10");
-      await expect(day).toContainText(/17:00\s*A/);
+      await expect(day).toContainText(/17:00–18:00\s*A/);
       await expect(day).not.toContainText("Falco Cup");
       await expect(day).not.toContainText("Talvelaager");
     });
@@ -172,7 +172,7 @@ test.describe("Named Trainings", () => {
 
     await When("a visitor opens the calendar on March", async () => {
       await calendar.open({ group: "A" });
-      await expect(calendar.day("2026-03-10")).toContainText(/18:00\s*A/);
+      await expect(calendar.day("2026-03-10")).toContainText(/18:00–19:30\s*A/);
     });
 
     await Then("there are only the Group buttons", async () => {
@@ -209,7 +209,7 @@ test.describe("Named Trainings", () => {
     await When("a visitor chooses Falco Cup", async () => {
       await calendar.open();
       await calendar.showNamedTraining("Falco Cup");
-      await expect(calendar.day("2026-03-10")).toContainText(/18:00\s*Falco Cup/);
+      await expect(calendar.day("2026-03-10")).toContainText(/18:00–19:30\s*Falco Cup/);
     });
 
     const image = await When("the visitor downloads the calendar", () =>

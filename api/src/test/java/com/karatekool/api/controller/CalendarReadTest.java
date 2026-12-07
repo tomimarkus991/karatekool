@@ -73,6 +73,43 @@ class CalendarReadTest extends IntegrationTest {
     }
 
     @Test
+    void aTraining_endsWhenTheDaysNextOneStarts_andTheLastOneLastsAnHourAndAHalf() throws Exception {
+        long first = training("2026-03-09T16:30:00+02:00");
+        long second = training("2026-03-09T17:30:00+02:00");
+        // Another Training at the same time doesn't end the first one at its own start
+        long alongside = training("2026-03-09T17:30:00+02:00");
+        long last = training("2026-03-09T18:45:00+02:00");
+        // The next day's first Training is not this day's next one
+        long nextDay = training("2026-03-10T15:00:00+02:00");
+
+        mockMvc.perform(get(MARCH))
+                .andExpect(jsonPath("$[?(@.id == %d)].end".formatted(first)).value(contains("2026-03-09T15:30:00Z")))
+                .andExpect(jsonPath("$[?(@.id == %d)].end".formatted(second)).value(contains("2026-03-09T16:45:00Z")))
+                .andExpect(jsonPath("$[?(@.id == %d)].end".formatted(alongside)).value(contains("2026-03-09T16:45:00Z")))
+                .andExpect(jsonPath("$[?(@.id == %d)].end".formatted(last)).value(contains("2026-03-09T18:15:00Z")))
+                .andExpect(jsonPath("$[?(@.id == %d)].end".formatted(nextDay)).value(contains("2026-03-10T14:30:00Z")));
+    }
+
+    @Test
+    void aTraining_lastsAtMostAnHourAndAHalf_evenWhenTheNextOneIsLater() throws Exception {
+        long beforeAGap = training("2026-03-13T16:15:00+02:00");
+        training("2026-03-13T18:00:00+02:00");
+
+        mockMvc.perform(get(MARCH))
+                .andExpect(jsonPath("$[?(@.id == %d)].end".formatted(beforeAGap)).value(contains("2026-03-13T15:45:00Z")));
+    }
+
+    @Test
+    void aTrainingsDay_isTheClubsDay_notUtcs() throws Exception {
+        // 01:00 in Tallinn is still the previous day in UTC, 02:00 is not
+        long early = training("2026-03-10T01:00:00+02:00");
+        training("2026-03-10T02:00:00+02:00");
+
+        mockMvc.perform(get(MARCH))
+                .andExpect(jsonPath("$[?(@.id == %d)].end".formatted(early)).value(contains("2026-03-10T00:00:00Z")));
+    }
+
+    @Test
     void anAllDayEvent_isShownWithItsTitleAndSubtitle() throws Exception {
         jdbc.update("insert into event (kind, starts_at, title, subtitle) values ('ALL_DAY', '2026-03-14T00:00:00+02:00', 'Võistlus', 'Tallinn')");
 

@@ -9,7 +9,7 @@ type CalendarView = "Kuu" | "Päev";
 export const calendarPage = (page: Page) => {
   const monthHeadings = () => page.getByRole("heading", { level: 2 });
 
-  // A Training is a button named by its time and Groups, e.g. "18:00 A"
+  // A Training is a button named by its time and Groups, e.g. "18:00–19:30 A"
   const training = (within: Locator, time: string) =>
     within.getByRole("button", { name: new RegExp(`^${time}\\b`) });
 
@@ -84,9 +84,9 @@ export const calendarPage = (page: Page) => {
     /** The month and year the month view shows, e.g. "Märts 2026" */
     monthHeading: () => monthHeadings(),
 
-    /** A Training's start time inside a day cell or the day view, e.g. "18:00" */
+    /** The time of the Training that starts at `time`, e.g. "18:00", shown with its end: "18:00–19:30" */
     trainingTime: (within: Locator, time: string) =>
-      training(within, time).getByText(time, { exact: true }),
+      training(within, time).getByText(new RegExp(`^${time}–\\d\\d:\\d\\d$`)),
 
     /** A Group letter on the Training that starts at `time` */
     trainingGroup: (within: Locator, time: string, letter: GroupLetters) =>

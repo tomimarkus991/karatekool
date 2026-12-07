@@ -59,8 +59,6 @@ export const NormalEventCreationTab = ({ openDate, event }: Props) => {
     trailer: event && event.event_trailer !== null ? event.event_trailer : {},
     description: event?.description || "",
     isHighlighted: event?.is_highlighted || false,
-    // this will not be implemented yet
-    endTime: event?.normal_event_end || undefined,
   };
 
   const [normalEventInitialValues] = useState<NormalEventFormValues>(
@@ -76,8 +74,6 @@ export const NormalEventCreationTab = ({ openDate, event }: Props) => {
           trailer: {},
           description: "",
           isHighlighted: false,
-          // this will not be implemented yet
-          endTime: undefined,
         },
   );
 

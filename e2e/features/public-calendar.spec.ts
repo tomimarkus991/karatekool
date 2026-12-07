@@ -21,7 +21,7 @@ test.describe("Public training calendar", () => {
 
     await Then("the Training's time and Group are shown on that day", async () => {
       // A Training renders its time followed by its Group letters
-      await expect(calendar.day("2026-03-10")).toContainText(/18:00\s*A/);
+      await expect(calendar.day("2026-03-10")).toContainText(/18:00–19:30\s*A/);
     });
   });
 
@@ -44,20 +44,20 @@ test.describe("Public training calendar", () => {
       async () => {
         await calendar.open();
         await calendar.showGroup("A");
-        await expect(calendar.day("2026-03-10")).toContainText(/18:00\s*A/);
+        await expect(calendar.day("2026-03-10")).toContainText(/18:00–19:30\s*A/);
         await calendar.switchView("Päev");
       },
     );
 
     await Then("today's Training is shown in the day view", async () => {
       await expect(calendar.dayView()).toContainText("märts 10");
-      await expect(calendar.dayView()).toContainText(/18:00\s*A/);
+      await expect(calendar.dayView()).toContainText(/18:00–19:30\s*A/);
     });
 
     await When("the visitor switches back to the month view", () => calendar.switchView("Kuu"));
 
     await Then("the Training is shown on its day again", async () => {
-      await expect(calendar.day("2026-03-10")).toContainText(/18:00\s*A/);
+      await expect(calendar.day("2026-03-10")).toContainText(/18:00–19:30\s*A/);
     });
   });
 
@@ -88,14 +88,14 @@ test.describe("Public training calendar", () => {
 
     await Then("April's Training is shown", async () => {
       await expect(calendar.monthHeading()).toHaveText("Aprill 2026");
-      await expect(calendar.day("2026-04-14")).toContainText(/18:00\s*A/);
+      await expect(calendar.day("2026-04-14")).toContainText(/18:00–19:30\s*A/);
     });
 
     await When("the visitor moves to the previous month", () => calendar.previousMonth());
 
     await Then("March's Training is shown again", async () => {
       await expect(calendar.monthHeading()).toHaveText("Märts 2026");
-      await expect(calendar.day("2026-03-10")).toContainText(/18:00\s*A/);
+      await expect(calendar.day("2026-03-10")).toContainText(/18:00–19:30\s*A/);
     });
   });
 
@@ -127,8 +127,8 @@ test.describe("Public training calendar", () => {
     });
 
     await Then("only the Group V Training is shown on that day", async () => {
-      await expect(calendar.day("2026-03-10")).toContainText(/17:00\s*V/);
-      await expect(calendar.day("2026-03-10")).not.toContainText("18:00");
+      await expect(calendar.day("2026-03-10")).toContainText(/17:00–18:00\s*V/);
+      await expect(calendar.trainingTime(calendar.day("2026-03-10"), "18:00")).toHaveCount(0);
     });
 
     await Then("the Group is kept in the page address", async () => {
@@ -163,8 +163,8 @@ test.describe("Public training calendar", () => {
     );
 
     await Then("the calendar is already filtered to Group V", async () => {
-      await expect(calendar.day("2026-03-10")).toContainText(/17:00\s*V/);
-      await expect(calendar.day("2026-03-10")).not.toContainText("18:00");
+      await expect(calendar.day("2026-03-10")).toContainText(/17:00–18:00\s*V/);
+      await expect(calendar.trainingTime(calendar.day("2026-03-10"), "18:00")).toHaveCount(0);
     });
   });
 
@@ -239,7 +239,7 @@ test.describe("Public training calendar", () => {
     });
 
     await Then("the trailer is shown after the Training's Groups", async () => {
-      await expect(calendar.day("2026-03-10")).toContainText(/18:00\s*A\s*- EKSAM/);
+      await expect(calendar.day("2026-03-10")).toContainText(/18:00–19:30\s*A\s*- EKSAM/);
     });
   });
 

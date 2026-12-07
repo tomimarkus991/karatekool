@@ -8,9 +8,10 @@ import { EventData, EventTypes } from "@/types";
 const toEventData = (event: ApiEvent): EventData => ({
   id: event.id,
   start: event.start,
-  long_event_end: event.end,
+  long_event_end: event.kind === "MULTI_DAY" ? event.end : null,
   description: event.description,
-  normal_event_end: null,
+  // The API works a Training's end out from the day's next Training
+  normal_event_end: event.kind === "TRAINING" ? event.end : null,
   is_highlighted: event.highlighted,
   event_trailer: event.trailer,
   // Deleting goes by the Event's id, so the All-day event carries it too

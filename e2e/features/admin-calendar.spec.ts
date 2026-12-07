@@ -31,7 +31,7 @@ test.describe("Admin manages the calendar", () => {
     await Then("a visitor sees the Training on 10 March", async () => {
       await page.context().clearCookies();
       await calendar.open({ group: "V" });
-      await expect(calendar.day("2026-03-10")).toContainText(/17:30\s*A\s*V\s*karate seminar/);
+      await expect(calendar.day("2026-03-10")).toContainText(/17:30–19:00\s*A\s*V\s*karate seminar/);
     });
   });
 
@@ -88,7 +88,7 @@ test.describe("Admin manages the calendar", () => {
     await Then("a visitor sees the trailer after the Training's Groups", async () => {
       await page.context().clearCookies();
       await calendar.open({ group: "A" });
-      await expect(calendar.day("2026-03-10")).toContainText(/18:00\s*A\s*- EKSAM/);
+      await expect(calendar.day("2026-03-10")).toContainText(/18:00–19:30\s*A\s*- EKSAM/);
     });
   });
 
@@ -124,7 +124,7 @@ test.describe("Admin manages the calendar", () => {
       await page.context().clearCookies();
       await calendar.open({ group: "A" });
       const day = calendar.day("2026-03-10");
-      await expect(day).toContainText(/18:00\s*A/);
+      await expect(day).toContainText(/18:00–19:30\s*A/);
       await expect(day).not.toContainText("- EKSAM");
     });
   });
@@ -158,7 +158,7 @@ test.describe("Admin manages the calendar", () => {
       await page.context().clearCookies();
       await calendar.open({ group: "V" });
       const day = calendar.day("2026-03-10");
-      await expect(day).toContainText(/17:30\s*V/);
+      await expect(day).toContainText(/17:30–19:00\s*V/);
       await expect(calendar.trainingGroup(day, "17:30", "A")).toHaveCount(0);
       await expect(day).not.toContainText("18:00");
     });
@@ -192,7 +192,7 @@ test.describe("Admin manages the calendar", () => {
     await Then("a visitor sees only the 16:00 Training on that day", async () => {
       await page.context().clearCookies();
       await calendar.open({ group: "A" });
-      await expect(calendar.day("2026-03-10")).toContainText(/16:00\s*A/);
+      await expect(calendar.day("2026-03-10")).toContainText(/16:00–17:30\s*A/);
       await expect(calendar.day("2026-03-10")).not.toContainText("18:00");
     });
   });
@@ -311,7 +311,7 @@ test.describe("Admin manages the calendar", () => {
     await Then("a visitor sees neither of them, while the Training is still there", async () => {
       await page.context().clearCookies();
       await calendar.open({ group: "A" });
-      await expect(calendar.day("2026-03-10")).toContainText(/18:00\s*A/);
+      await expect(calendar.day("2026-03-10")).toContainText(/18:00–19:30\s*A/);
       await expect(calendar.day("2026-03-17")).not.toContainText("Eesti meistrivõistlused");
       await expect(calendar.day("2026-03-12")).not.toContainText("Kevadlaager");
     });

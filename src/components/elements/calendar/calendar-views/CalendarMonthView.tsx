@@ -156,7 +156,10 @@ export const CalendarMonthView = ({
                 key={week.toISOString()}
                 className={cn(
                   "grid grid-cols-7 border-t first:border-t-0 last:border-b-0 border-stone-100",
-                  filter === "all" ? "h-28 sm:h-36 md:h-44" : "h-16 sm:h-20 md:h-28 lg:h-32",
+                  // A week grows when a day's Trainings need more room than this
+                  filter === "all"
+                    ? "min-h-[7rem] sm:min-h-[9rem] md:min-h-[11rem]"
+                    : "min-h-[4rem] sm:min-h-[5rem] md:min-h-[7rem] lg:min-h-[8rem]",
                 )}
               >
                 {daysForWeek.map(day => (
