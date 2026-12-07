@@ -45,7 +45,7 @@ test.describe("Only Admins can change the calendar", () => {
       await Then("a visitor still sees the calendar unchanged", async () => {
         await page.context().clearCookies();
         await calendar.open({ group: "A" });
-        await expect(calendar.day("2026-03-10")).toContainText(/18:00\s*A\s*karate seminar/);
+        await expect(calendar.day("2026-03-10")).toContainText(/18:00–19:30\s*A\s*karate seminar/);
         await expect(calendar.day("2026-03-12")).not.toContainText("17:00");
       });
     });
@@ -120,8 +120,8 @@ test.describe("Only Admins can change the calendar", () => {
     await Then("a visitor sees both changes", async () => {
       await page.context().clearCookies();
       await calendar.open({ group: "A" });
-      await expect(calendar.day("2026-03-10")).toContainText(/18:00\s*A\s*cancelled/);
-      await expect(calendar.day("2026-03-12")).toContainText(/17:00\s*A/);
+      await expect(calendar.day("2026-03-10")).toContainText(/18:00–19:30\s*A\s*cancelled/);
+      await expect(calendar.day("2026-03-12")).toContainText(/17:00–18:30\s*A/);
     });
 
     await When("they delete the changed Training directly", async () => {
@@ -130,7 +130,7 @@ test.describe("Only Admins can change the calendar", () => {
 
     await Then("a visitor no longer sees it", async () => {
       await calendar.open({ group: "A" });
-      await expect(calendar.day("2026-03-12")).toContainText(/17:00\s*A/);
+      await expect(calendar.day("2026-03-12")).toContainText(/17:00–18:30\s*A/);
       await expect(calendar.day("2026-03-10")).not.toContainText("18:00");
     });
   });

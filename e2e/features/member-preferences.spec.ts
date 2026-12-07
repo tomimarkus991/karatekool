@@ -41,8 +41,8 @@ test.describe("Member preferences", () => {
     await When("they open the calendar again", () => calendar.open());
 
     await Then("the calendar is filtered to Group V", async () => {
-      await expect(calendar.day("2026-03-10")).toContainText(/17:00\s*V/);
-      await expect(calendar.day("2026-03-10")).not.toContainText("18:00");
+      await expect(calendar.day("2026-03-10")).toContainText(/17:00–18:00\s*V/);
+      await expect(calendar.trainingTime(calendar.day("2026-03-10"), "18:00")).toHaveCount(0);
     });
   });
 
@@ -129,7 +129,7 @@ test.describe("Member preferences", () => {
 
     await Then("the calendar opens in day view filtered to Group V", async () => {
       await expect(calendar.dayView()).toContainText("märts 10");
-      await expect(calendar.dayView()).toContainText(/17:00\s*V/);
+      await expect(calendar.dayView()).toContainText(/17:00–18:00\s*V/);
       await expect(calendar.trainingTime(calendar.dayView(), "18:00")).toHaveCount(0);
     });
   });
@@ -154,8 +154,8 @@ test.describe("Member preferences", () => {
     });
 
     await Then("the calendar shows Group V's Trainings, not Group A's", async () => {
-      await expect(calendar.day("2026-03-10")).toContainText(/17:00\s*V/);
-      await expect(calendar.day("2026-03-10")).not.toContainText("18:00");
+      await expect(calendar.day("2026-03-10")).toContainText(/17:00–18:00\s*V/);
+      await expect(calendar.trainingTime(calendar.day("2026-03-10"), "18:00")).toHaveCount(0);
     });
 
     await Then("Group V stays in the page address", async () => {
